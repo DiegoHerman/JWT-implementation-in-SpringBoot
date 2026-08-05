@@ -9,8 +9,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.diegojr.practice.spring_demo.JwtService;
-import com.diegojr.practice.spring_demo.MyUserDetailsService;
+import com.diegojr.practice.spring_demo.services.JwtService;
+import com.diegojr.practice.spring_demo.services.MyUserDetailsService;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

@@ -23,20 +23,29 @@ public class SpringSecurityConfig{
 	private UserDetailsService customerDetailsService;
 	@Autowired
 	private JwtFilter jwtFilter;
+	@Autowired
+	private CustomOauth2UserService customOauth2Service;
+	@Autowired
+	private CustomOauth2SuccessHandler successHandler;
+	
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.csrf(csrf->csrf.disable())
 			.authorizeHttpRequests(request->request
 											.requestMatchers("/auth/register",
-															"/auth/login")
+															"/auth/login",
+															"/auth/refresh")
 											.permitAll()
 											.requestMatchers("/api/products/update",
 																"/api/products/create")
 											.hasRole("ADMIN")
 											.anyRequest().authenticated())
-			.sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-			.addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
+											.formLogin(Customizer.withDefaults())
+											.oauth2Login(oauth2->oauth2.userInfoEndpoint(userInfo->userInfo.oidcUserService(customOauth2Service))
+																		.successHandler(successHandler))
+											.sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+											.addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
 			
 		return http.build();
 	}

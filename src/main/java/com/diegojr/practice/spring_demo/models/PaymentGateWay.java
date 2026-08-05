@@ -1,4 +1,4 @@
-package com.diegojr.practice.spring_demo;
+package com.diegojr.practice.spring_demo.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

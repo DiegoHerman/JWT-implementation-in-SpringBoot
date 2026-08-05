@@ -1,4 +1,4 @@
-package com.diegojr.practice.spring_demo;
+package com.diegojr.practice.spring_demo.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -7,36 +7,31 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.diegojr.practice.spring_demo.models.User;
+import com.diegojr.practice.spring_demo.repositories.UserRepository;
+
 @Service
 public class UserService {
 	@Autowired
 	private UserRepository userRepo;
 	@Autowired
 	private AuthenticationManager authManager;
-	@Autowired
-	private JwtService jwtService;
+
 	private BCryptPasswordEncoder encoder;
 	
 	public UserService() {}
 	
-	public User getUser(Long id) {
-		return userRepo.findById(id).
-				orElseThrow(()->new RuntimeException("Could not find customer with id: "+id));
-	}
-	public String createUser(User user) {
+	public User createUser(User user) {
 		encoder=new BCryptPasswordEncoder(10);
 		user.setPassword(encoder.encode(user.getPassword()));
-		return jwtService.generateToken(userRepo.save(user));
+		return userRepo.save(user);
+	
 	}
 	
-	public String verifyUser(User user) {
+	public boolean verifyUser(User user) {
 		Authentication auth=authManager.authenticate(new UsernamePasswordAuthenticationToken(
 													user.getUsername(),user.getPassword()));
 		
-		if(auth.isAuthenticated()) {
-			return jwtService.generateToken(user);
-		} else {
-			return null;
-		}
+		return auth.isAuthenticated();
 	}
 }

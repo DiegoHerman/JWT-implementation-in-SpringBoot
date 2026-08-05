@@ -1,4 +1,4 @@
-package com.diegojr.practice.spring_demo;
+package com.diegojr.practice.spring_demo.models;
 
 public enum OrderStatus {
 		SHIPPED,

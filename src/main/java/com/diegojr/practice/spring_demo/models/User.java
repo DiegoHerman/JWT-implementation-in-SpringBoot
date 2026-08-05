@@ -1,4 +1,4 @@
-package com.diegojr.practice.spring_demo;
+package com.diegojr.practice.spring_demo.models;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -28,24 +28,34 @@ public class User implements UserDetails{
 	@GeneratedValue(strategy=GenerationType.SEQUENCE,generator="customer_seq")
 	@SequenceGenerator(name="customer_seq",sequenceName="customer_id_seq",allocationSize=50)
 	private Long id;
-	@Column(name="name",nullable=false,unique=true)
+	@Column(name="name",nullable=false)
 	private String name;
 	
-	@Column(name="email",nullable=false,unique=true)
+	@Column(name="email",nullable=false)
 	private String email;
 	
-	@Column(name="number",nullable=false,unique=true)
+	@Column(name="number")
 	private String number;
 	
 	@Column(name="password")
 	private String password;
 	
-	@Column(name="role",insertable=false)
+	@Column(name="provider")
 	@Enumerated(EnumType.STRING)
-	private UserRole role;
+	private LoginProvider provider=LoginProvider.LOCAL;
+	
+	@Column(name="role")
+	@Enumerated(EnumType.STRING)
+	private UserRole role=UserRole.CUSTOMER;
 	
 	@OneToMany(mappedBy="user")
 	private List<Order> orders;
+	
+	@OneToMany(mappedBy="user")
+	private List<RefreshToken> refreshTokens;
+	
+	@OneToMany(mappedBy="user")
+	private List<OauthAccount> OauthAccount;
 	
 	public Long getId() {
 		return id;

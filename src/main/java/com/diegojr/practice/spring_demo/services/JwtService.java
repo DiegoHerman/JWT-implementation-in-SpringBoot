@@ -1,7 +1,9 @@
-package com.diegojr.practice.spring_demo;
+package com.diegojr.practice.spring_demo.services;
 
 
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 import javax.crypto.SecretKey;
@@ -9,6 +11,8 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+
+import com.diegojr.practice.spring_demo.models.User;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -25,18 +29,25 @@ public class JwtService {
 		return Keys.hmacShaKeyFor(decodedKey);
 	}
 	
-	public String generateToken(User user) {
+	public String generateAccessToken(User user) {
+		Map<String,Object> claims=new HashMap<>();
+		claims.put("id",user.getId());
+		claims.put("role",user.getAuthorities());
+		
 		return Jwts.builder()
 					.subject(user.getUsername())
-					.claim("role", user.getAuthorities())
+					.claims(claims)
 					.issuedAt(new Date())
-					.expiration(new Date(System.currentTimeMillis()+1*60*1000))
+					.expiration(new Date(System.currentTimeMillis()+2*60*1000))
 					.signWith(getKey())
 					.compact();	
 	}
 	 public String extractUsername(String token) {
 	        return extractClaim(token, Claims::getSubject);
 	    }
+	 public Long extractId(String token) {
+		 return extractClaim(token,claims->claims.get("id",Long.class));
+	 }
 
 	    public boolean isTokenValid(String token, UserDetails userDetails) {
 	        final String username = extractUsername(token);

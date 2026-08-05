@@ -1,8 +1,16 @@
-package com.diegojr.practice.spring_demo;
+package com.diegojr.practice.spring_demo.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.diegojr.practice.spring_demo.models.Order;
+import com.diegojr.practice.spring_demo.models.OrderItems;
+import com.diegojr.practice.spring_demo.models.Product;
+import com.diegojr.practice.spring_demo.models.User;
+import com.diegojr.practice.spring_demo.repositories.OrderRepository;
+import com.diegojr.practice.spring_demo.repositories.ProductRepository;
+import com.diegojr.practice.spring_demo.repositories.UserRepository;
 
 @Service
 public class OrderService {

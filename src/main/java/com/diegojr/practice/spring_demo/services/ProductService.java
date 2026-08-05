@@ -1,10 +1,13 @@
-package com.diegojr.practice.spring_demo;
+package com.diegojr.practice.spring_demo.services;
 
 import java.util.List;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.diegojr.practice.spring_demo.models.Product;
+import com.diegojr.practice.spring_demo.repositories.ProductRepository;
 
 @Service
 public class ProductService {
